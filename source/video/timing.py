@@ -64,6 +64,7 @@ def compute(sents, pics, r):
             g = dwell + r.lead
         else:
             g = r.para_gap
+        g = max(g, s.get('pause_before') or 0)  # a pause mark at the start of a clip: its length, not --gap
         t = round((T[-1] / fps + p['ve'] + g - s['vs']) * fps)
         T.append(max(t, T[-1] + p['frames']))
     F = []

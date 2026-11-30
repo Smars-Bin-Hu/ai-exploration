@@ -202,7 +202,7 @@ def list_(spec):
     lis = []
     for i, t in enumerate(items, 1):
         text, _, icon = t.partition('|')
-        state = '' if not lit else 'done' if i < lit else 'lit' if i == lit else 'later'
+        state = ('later' if 'lit' in spec['opts'] else '') if not lit else 'done' if i < lit else 'lit' if i == lit else 'later'  # lit=0: the title only
         lis.append(f'<li class="{state}"><span class="n">{i}</span>{_icon(icon)}<span>{e(text)}</span></li>')
     size = 44 if len(items) <= 5 else 40
     cols = 2 if len(items) > 5 else 1

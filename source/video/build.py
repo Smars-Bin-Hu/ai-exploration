@@ -2850,6 +2850,8 @@ def main():
     rules = timing.Rules(fps=fps, gap=args.gap, dwell=args.dwell, busy=args.busy, scene_gap=args.scene_gap, lead=args.lead,
                          min_hold=args.min_hold, step_min_hold=args.step_min_hold, head=args.head, tail=args.tail, xfade=args.xfade, step_xfade=args.step_xfade,
                          para_gap=args.para_gap)
+    for s in sents:  # a pause mark before a sentence's first word: chunk_pauses leaves it to the timeline when a clip starts there
+        s['pause_before'] = sum(sec for k, sec in lines[s['lines'][0]].get('pauses', []) if k == 0)
     for p in shown:
         p['busy'] = busy(p['spec'])
         p['group'] = group_of(p['spec'])
