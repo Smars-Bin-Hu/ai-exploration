@@ -6,9 +6,9 @@ So every file has two readers. **The agent** sees text only, in passages cut out
 
 ## Sources
 
-- Anything in the harness repository at the pinned tag is a source: the code, tests, policies, agent and skill files, `docs/`, the screenshots in `docs/images/`, the git history. Read with `git -C ~/Developer/DE-agentic-harness show 1.7.45:<path>`.
+- Anything in the harness repository at the pinned tag is a source: the code, tests, policies, agent and skill files, `docs/`, the screenshots in `docs/images/`, the git history. Read with `git -C ~/Developer/DE-agentic-harness show <harness_tag>:<path>` (the tag in the page's front matter; 1.9.0-beta now).
 - **How to use** may follow the harness `docs/`. **How it works and whether it is safe** must be checked against the code: the docs are not always exact. Example: `docs/02-features.md` says the agent never fills the confirmation line of `REQ.md`; the code reads that line as text, and the agent's edit tools may write it.
-- The facts of `source/deep-dive/topics/04-task/NOTES.md` were fact-checked three times against 1.7.41; use them.
+- The facts of `source/deep-dive/topics/04-task/NOTES.md` were fact-checked three times against 1.7.41; use them only as leads, and check each against the code at the pinned tag.
 - Never invent. What the code does not show, do not say.
 
 ## The three layers
@@ -56,16 +56,17 @@ The build adds `## <Subject>: code locations` and `## <Subject>: courses to lear
 ## Pictures
 
 - Markdown: `![<caption>](img/name.png)`. The caption is a full sentence that says what the picture shows (checked: at least 5 words), because the agent reads the caption and not the picture.
-- Screenshots: `git -C ~/Developer/DE-agentic-harness show 1.7.45:docs/images/<name>.png > img/<name>.png`. Do not use a screenshot whose labels or layout no longer match the code at the tag: compare its button names with `.harness/engine/core/messages.en.json`. List the screenshots you need and do not have in your report.
+- Screenshots: `git -C ~/Developer/DE-agentic-harness show <harness_tag>:docs/images/<name>.png > img/<name>.png`. Do not use a screenshot whose labels or layout no longer match the code at the tag: compare its button names with `.harness/engine/core/messages.en.json`. List the screenshots you need and do not have in your report.
 - Diagrams: SVG in `fig/`, as in `source/deep-dive/RULES.md` ("Figures"); the Task topic's diagrams in `source/deep-dive/topics/04-task/fig/` may be reused. Every fact in a diagram must also be in the text.
 
 ## Courses
 
-Front matter lines `course: <title> | <url>` (checked: the link answers). Existing courses:
+Front matter lines `course: <title> | AI Exploration > 3 Courses > Basic > <file>.pdf` (checked: the PDF exists). The courses are the slidedoc PDFs in the OneDrive folder; the website no longer has them (the book and the Basic posts were taken off smarshu.com on 2026-11-25), so no course is a URL. Existing courses:
 
-- Basic 01 · Stop using AI the 2024 way: https://smarshu.com/writing/basic-01-stop-using-ai-the-2024-way
-- Basic 06 · A prompt cannot stop a dangerous action: a harness can: https://smarshu.com/writing/basic-06-prompt-cannot-stop
-- The book, Harness Engineering, one chapter per page: https://smarshu.com/book/read/<chapter>.html, e.g. `5-1-tasks`, `4-3-guardrails`, `8-1-why-a-knowledge-base` (chapter ids: `ls ~/Developer/copilot-harness-engineering/book/src`).
+- Basic 01 · Stop using AI the 2024 way: why you need a harness: `AI Exploration > 3 Courses > Basic > basic-01-stop-using-ai-the-2024-way.pdf`
+- Basic 06 · A prompt cannot stop a dangerous action: a harness can: `AI Exploration > 3 Courses > Basic > basic-06-prompt-cannot-stop.pdf`
+
+A file with no fitting course has no `course:` line.
 
 Link the one or two that teach the idea behind the file, not every one that mentions it.
 
@@ -77,8 +78,8 @@ title: <Subject as a title, e.g. "Task">
 subject: <the word every heading starts with, e.g. "Task">
 layer: overview | concept | how-to | reference | idea
 file: <output name with an order number, e.g. "11 Task">
-harness_tag: 1.7.45
-course: <title> | <url>
+harness_tag: 1.9.0-beta
+course: <title> | AI Exploration > 3 Courses > Basic > <file>.pdf
 ---
 ```
 

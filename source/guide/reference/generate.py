@@ -10,7 +10,7 @@ import argparse, ast, json, os, re, subprocess, sys
 HARNESS = os.path.expanduser('~/Developer/DE-agentic-harness')
 GUIDE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = os.path.join(GUIDE, 'pages')
-BUDGET = {'32-code-map': 25, '33-test-map': 20, '34-version-history': 20}  # 20, not 22: at 20 the versions before 1.8.0 keep their level-6 text
+BUDGET = {'32-code-map': 25, '33-test-map': 20, '34-version-history': 20}
 
 # ---------- reading the harness at a tag ----------
 
@@ -218,11 +218,12 @@ def node_lines(tag, path, name):
 # ---------- 32 Code map ----------
 
 PY_AREAS = [  # (heading after "Code map: ", regex on the path), first match wins
-    ('entry points (hook, launcher, CLI, doctor, integrity)', r'^\.harness/engine/[^/]+\.py$'),
+    ('entry points (hook, launcher, hook client and deadline, CLI, doctor, integrity)', r'^\.harness/engine/[^/]+\.py$'),
     ('adapters (Copilot payloads in and out)', r'^\.harness/engine/adapters/'),
     ('engine core: knowledge base', r'^\.harness/engine/core/kb[^/]*\.py$'),
     ('engine core', r'^\.harness/engine/core/'),
     ('gate module', r'^\.harness/engine/modules/gate/'),
+    ('task module: hook service and judge guard (the board side of the hook extension)', r'^\.harness/engine/modules/task/(hookserve|judgeguard)'),
     ('task module: autorun', r'^\.harness/engine/modules/task/autorun'),
     ('task module: super agent', r'^\.harness/engine/modules/task/super'),
     ('task module: link to VS Code chats', r'^\.harness/engine/modules/task/(chat|vslink|vsrestart|tasksub)'),
@@ -236,6 +237,7 @@ PY_AREAS = [  # (heading after "Code map: ", regex on the path), first match win
 
 def code_map(tag, lv):
     S, C = lv['sentences'], lv['chars']
+    bare = lv.get('bare', False)  # the tightest levels: scripts, skills and contracts by name and code location only
     files = ls(tag, '.harness/engine')
     py = [f for f in files if f.endswith('.py')]
     groups = {a: [] for a, _ in PY_AREAS}
@@ -249,13 +251,19 @@ def code_map(tag, lv):
             missing.append(f); groups[area].append(f'- `{f}` (no module docstring)')
     out = [front('Code map', 'Code map', '32 Code map', tag)]
     out.append('## Code map: what this file holds\n')
-    out.append(f'The code map lists every file of the harness engine at version {tag}, and the hook configuration, the policies, the contracts, the agents, the skills and the text rules, '
+    out.append(f'The code map lists every file of the harness engine at version {tag}, and the hook extension, the policies, the contracts, the agents, the skills and the text rules, '
                f'each with one or two sentences taken from the file itself (a Python module\'s docstring, a policy\'s `description`, a skill\'s `description`) and its code location. '
                f'It answers "where in the code is X" and "what does file Y do". The engine has {len(py)} Python files under `.harness/engine/`; '
                f'{len(missing)} of them have no module docstring and are listed by path only. Each entry starts with the file\'s code location (its path and the lines of its docstring), then what the file says it does. '
                f'The engine\'s own index of its parts is `.harness/INDEX.md` {cite(".harness/INDEX.md", next((n for n, l in enumerate(show(tag, ".harness/INDEX.md").splitlines(), 1) if l.startswith("| `.harness/engine/` |")), None))}.\n')
+    EXT = '.github/extensions/harness/'
+    mjs = [f for f in ls(tag, EXT) if f.endswith('.mjs')]
+    ext_main, ext_logic = EXT + 'extension.mjs', EXT + 'hooks.mjs'
+    hs = '.harness/engine/modules/task/hookserve.py'
     out.append(f'## Code map: how the parts fit\n')
-    out.append(f'Every hook event of a Copilot chat runs one command, `launch.py`, which loads and runs `hook.py` {cite(".harness/engine/launch.py", *docstring(tag, ".harness/engine/launch.py")[1:])}: the adapter turns the event into the harness\'s own form, the modules listed in `registry.json` for that event decide, '
+    out.append(f'Every hook event of a Copilot chat goes to the Copilot extension in `{EXT}`: `extension.mjs` joins the chat and hands each event to `hooks.mjs` {cite(ext_main, *comment_header(tag, ext_main)[1:])}. '
+               f'`hooks.mjs` asks the board\'s judging service (`hookserve.py`, with `hookclient.py` as the Python side of the protocol) {cite(ext_logic, *comment_header(tag, ext_logic)[1:])} {cite(hs, *docstring(tag, hs)[1:])}, '
+               f'and when the service gives no signed answer it starts `launch.py` once, which loads and runs `hook.py` {cite(".harness/engine/launch.py", *docstring(tag, ".harness/engine/launch.py")[1:])}: the adapter turns the event into the harness\'s own form, the modules listed in `registry.json` for that event decide, '
                f'and the answers are merged (deny over ask over allow) {cite(".harness/engine/hook.py", *docstring(tag, ".harness/engine/hook.py")[1:])}. '
                f'The gate module guards writes; the task module keeps tasks, the board and autorun; the observe module writes the log; the evalcheck module judges fixed scenarios. '
                f'A person and the agent reach the same code through the `harness` command (`cli.py`) {cite(".harness/engine/cli.py", *docstring(tag, ".harness/engine/cli.py")[1:])}. '
@@ -284,21 +292,22 @@ def code_map(tag, lv):
         name = f.rsplit('/', 1)[1]
         if not f.endswith(('.js', '.html')): plain.append(name); continue
         c = comment_header(tag, f)
-        item = f'`{name}`: {shorten(clean(c[0]), 1, min(C, 160)).rstrip(".")} {cite(f, c[1], c[2])}' if c and c[0].strip() else f'`{name}` {cite(f)}'
+        item = f'`{name}`: {shorten(clean(c[0]), 1, min(C, 160)).rstrip(".")} {cite(f, c[1], c[2])}' if c and c[0].strip() and not bare else (f'`{name}` {cite(f, c[1], c[2])}' if c and c[0].strip() else f'`{name}` {cite(f)}')
         (pages if name.endswith('.html') else scripts).append(item)
     # one paragraph each, not one bullet per file: the board has some forty small files
     if pages: out.append('Pages: ' + '; '.join(pages) + '.\n')
     if scripts: out.append('Scripts: ' + '; '.join(scripts) + '.\n')
     out.append(f'Style sheets and pictures of the board: {", ".join(f"`{p}`" for p in plain)}.\n')
-    # hooks and registry
-    hj = '.github/hooks/harness.json'
-    events = list(json.loads(show(tag, hj))['hooks'])
-    cmds = sorted({h['command'] for v in json.loads(show(tag, hj))['hooks'].values() for h in v})
-    wins = sorted({h.get('windows', '') for v in json.loads(show(tag, hj))['hooks'].values() for h in v})
-    out.append('## Code map: hooks and the module registry\n')
-    out.append(f'The hook configuration `{hj}` subscribes the harness to {len(events)} events of a Copilot chat, '
-               + (f'and every one runs the same command, `{cmds[0]}`' + (f' (`{wins[0]}` on Windows)' if len(wins) == 1 and wins[0] else '') if len(cmds) == 1 else 'with these commands: ' + ', '.join(f'`{c}`' for c in cmds))
-               + ': ' + ', '.join(f'`{e}` {cite(hj, key_line(tag, hj, e))}' for e in events) + '.\n')
+    # the hook extension and registry
+    hk = EXT + 'hooks.mjs'
+    hook_lines = {}
+    for n, l in enumerate(show(tag, hk).splitlines(), 1):
+        m = re.match(r'^\s+on\w+: "(\w+)",$', l)
+        if m: hook_lines[m.group(1)] = n
+    out.append('## Code map: the hook extension (`.github/extensions/harness/`) and the module registry\n')
+    out.append(f'The hooks run in a Copilot extension, not in a hook file: the folder `{EXT}` has {len(mjs)} JavaScript files, ' +
+               '; '.join(f'`{f.rsplit("/", 1)[1]}`: {shorten(clean(comment_header(tag, f)[0]), 1, 230).rstrip(".")} {cite(f, *comment_header(tag, f)[1:])}' for f in mjs) + '. '
+               f'The extension answers {len(hook_lines)} events of a Copilot chat: ' + ', '.join(f'`{e}` {cite(hk, n)}' for e, n in hook_lines.items()) + '.\n')
     reg = '.harness/registry.json'
     mods = json.loads(show(tag, reg))['modules']
     mline = key_line(tag, reg, 'modules')
@@ -322,7 +331,7 @@ def code_map(tag, lv):
         if not f.endswith('.json'): continue
         try: d = json.loads(show(tag, f)).get('description', '')
         except ValueError: d = ''
-        out.append(f'- `{f.rsplit("/", 1)[1]}`: ' + (f'{shorten(clean(d), S, C)} {cite(f, key_line(tag, f, "description"))}' if d else cite(f)))
+        out.append(f'- `{f.rsplit("/", 1)[1]}`: ' + ((f'{shorten(clean(d), S, C)} ' if not lv.get('tight') else '') + cite(f, key_line(tag, f, "description")) if d else cite(f)))
     out.append('')
     # contracts
     out.append('## Code map: contracts (`.harness/contracts/`)\n')
@@ -334,11 +343,14 @@ def code_map(tag, lv):
         if f.endswith('.md') and '/templates/' not in f:
             p = first_paragraph_md(tag, f); t = h1(tag, f)
             head = clean(t[0]) + ': ' if t else ''
-            out.append(f'- `{f.replace(".harness/contracts/", "")}`: {head}' + (f'{shorten(clean(p[0]), 1, C)} {cite(f, p[1], p[2])}' if p else cite(f)))
+            out.append(f'- `{f.replace(".harness/contracts/", "")}`: {head}' + ((f'{shorten(clean(p[0]), 1, C)} ' if not bare else '') + cite(f, p[1], p[2]) if p else cite(f)))
         else:
             out.append(f'- `{f.replace(".harness/contracts/", "")}` {cite(f)}')
     for lang, items in tmpl.items():
-        out.append(f'- Task templates in `templates/task/{lang}/`: ' + ', '.join(f'`{n}` {cite(f)}' for n, f in items) + '.')
+        if lv.get('tight'):  # one location for the folder's files: the first of them
+            out.append(f'- Task templates in `templates/task/{lang}/`: ' + ', '.join(f'`{n}`' for n, f in items) + f' {cite(items[0][1])}.')
+        else:
+            out.append(f'- Task templates in `templates/task/{lang}/`: ' + ', '.join(f'`{n}` {cite(f)}' for n, f in items) + '.')
     out.append('')
     # agents
     out.append('## Code map: agents (`.github/agents/`)\n')
@@ -362,7 +374,7 @@ def code_map(tag, lv):
         for f in group:
             fm = front_matter(tag, f)
             d, ln = fm.get('description', ('', None))
-            out.append(f'- `{f.split("/")[2]}`: ' + (f'{shorten(clean(d), 1, C)} {cite(f, ln)}' if d else cite(f)))
+            out.append(f'- `{f.split("/")[2]}`: ' + ((f'{shorten(clean(d), 1, C)} ' if not bare else '') + cite(f, ln) if d else cite(f)))
         out.append('')
     other = [f for f in skills if not f.split('/')[2].startswith(('harness-', 'generic-'))]
     if other:
@@ -391,14 +403,16 @@ def code_map(tag, lv):
 TEST_AREAS = [
     ('shared helpers (not tests)', r'^(support|taskcase|evalsynth)\.py$'),
     ('fixes from the 1.7.38 test rounds (C12, C13)', r'^test_c1[23]_'),
+    ('hook extension, hook speed and the deadline of a hook', r'^test_(extension|hook|doctor_hooks|oldhooks|postmatch|judgeguard|keyguard|once|statemerge|treewatch|procenv)'),
+    ('speed: the meter, the file cache and the pace of the board', r'^test_(speed|meter|pace|filecache|statehub|hubscan|streamindex|notify)'),
     ('autorun', r'^test_autorun'),
-    ('super agent', r'^test_(super|gate_super)'),
+    ('super agent', r'^test_(super|gate_super|workbench|companion)'),
     ('gate and guardrails', r'^test_(gate|admin|wait|outbox|breaker)'),
     ('hook entry, adapters and engine core', r'^test_(core|adapters|copilot_sdk|replay|old_python|winretry|language|reply|render|statements|ahp|pinpython)'),
     ('outside systems, connections and tool packs', r'^test_(connection|connlayers|open_connection|toolpacks|reach|computer_recipe|launchenv|readyitems)'),
     ('knowledge base and company content', r'^test_(kb|company|domainskills|standards|skillboard)'),
     ('target repositories and write-back', r'^test_(targets|promote|basesync|refs|writeback)'),
-    ('board and link to VS Code chats', r'^test_(board|chat|vslink|vsrestart|cmdview|outview|health|gatereview|fusion|starticon|skillsend|approval_wake|taskboard|taskdesk|taskfiles|taskinbox|taskrun|tasksize|rewind)'),
+    ('board and link to VS Code chats', r'^test_(board|chat|vslink|vsrestart|cmdview|outview|health|gatereview|fusion|starticon|skillsend|approval_wake|taskboard|taskdesk|taskfiles|taskinbox|taskrun|tasksize|rewind|topmenu|motion|headclear|intents|page_assets|actbehind|linklanes|taskwin|taskframes|deskscripts|callview|reopen_page)'),
     ('observe, reports and evals', r'^test_(observe|perfreview|evalcheck|evalrecord|evidence)'),
     ('setup, doctor, docs and upgrade', r'^test_(setup|doctor|docs|reinstall|skillcheck)'),
     ('tasks: life, stages, approvals and checks', r'^test_'),
@@ -417,8 +431,7 @@ def test_classes(src):
             count += 1; names.append(node.name)
     return names, count
 
-TEST_COURSES = ('The book · 4.4 Build the enforcement layer like software | https://smarshu.com/book/read/4-4-enforcement-design.html',
-                'The book · 6.3 Fixed tasks, scored by a script | https://smarshu.com/book/read/6-3-eval-tasks.html')
+TEST_COURSES = ('Basic 06 · A prompt cannot stop a dangerous action: a harness can | AI Exploration > 3 Courses > Basic > basic-06-prompt-cannot-stop.pdf',)
 
 def guards(tag):
     """The hand-written section on the tests that guard the harness as a whole; every location is found at the tag."""
@@ -522,83 +535,127 @@ def test_map(tag, lv):
 
 # ---------- 34 Version history ----------
 
+def vkey(v):
+    """Sort key of a version: 1.8.58 < 1.9.0-beta."""
+    return tuple(int(x) for x in re.findall(r'\d+', v)) + ((1,) if '-beta' in v else (2,))
+
+VERSION = re.compile(r'(?<![\w.])1\.\d+\.\d+(?![\w.])')
+
+def entry_versions(line):
+    """The versions an entry of the compacted release notes is tagged with: the first parenthesis with a version in it,
+    like `(1.8.58)`, `(1.7.4, 1.7.6, 1.7.38)`, `(Knowledge base; 1.8.30)` or `(1.8.47; since 1.8.43)`; `(1.9)` is 1.9.0-beta."""
+    for g in re.findall(r'\(([^()]*)\)', line):
+        if not (VERSION.search(g) or re.search(r'(?<![\w.])1\.9(?![\w.])', g)): continue
+        vs = []
+        for part in g.split(';'):
+            if part.strip().startswith('since'): continue
+            for m in VERSION.finditer(part):
+                if re.search(r'[A-Za-z]\s+$', part[:m.start()]) and not re.search(r'(?:since|in|from|at|to|and)\s+$', part[:m.start()]): continue  # `sqlserver 1.3.1`: a tool pack's version
+                vs.append(m.group(0))
+            if re.search(r'(?<![\w.])1\.9(?![\w.])', part): vs.append('1.9.0-beta')
+        if vs: return vs
+    return []
+
 def releases(tag):
+    """The compacted release notes (one section for each minor version; each entry tagged with its version).
+    Returns (path, sections newest first, {version: [entries]}); an entry is (category, lead-in, line, text)."""
     path = 'docs/07-release-notes.md'
     lines = show(tag, path).splitlines()
-    # a version is a "## 1.8.3 (date)" heading, or a "### 1.6.85 (date)" heading folded inside another version's section
-    heads = [(n, m.group(1), m.group(2)) for n, l in enumerate(lines, 1) for m in [re.match(r'^#{2,3} (\d+\.\d+\.\d+)\s*\(([^)]*)\)', l)] if m]
-    out = []
-    for k, (n, ver, date) in enumerate(heads):
-        end = heads[k + 1][0] - 1 if k + 1 < len(heads) else len(lines)
-        while end > n and not lines[end - 1].strip(): end -= 1
-        summary, part, parts = None, None, []
-        for i in range(n, end):
-            l = lines[i]
-            if re.match(r'^#{3,4} ', l): part = l.lstrip('#').strip(); parts.append([part, [], []]); continue
-            if summary is None and l.strip() and part is None and not l.startswith(('-', '**', '<')): summary = l.strip(); continue
-            m = re.match(r'^(?:- )?\*\*(.+?)\*\*', l)
-            if m:
-                if not parts: parts.append([None, [], []])
-                parts[-1][1].append(m.group(1).strip())
-            elif l.startswith('- ') and l[2:].strip().rstrip('.').lower() != 'nothing':
-                if not parts: parts.append([None, [], []])
-                parts[-1][2].append(l[2:].strip())
-        out.append({'version': ver, 'date': date, 'start': n, 'end': end, 'summary': summary, 'parts': parts})
-    return path, out
+    sections, cat = [], None
+    for n, l in enumerate(lines, 1):
+        m = re.match(r'^## (\S+) \(([^)]*)\)\s*$', l)
+        if m:
+            head, inside = m.group(1), m.group(2)
+            rng = re.match(r'(\d+\.\d+\.\d+)(?: – (\d+\.\d+\.\d+))?', inside)
+            dates = re.findall(r'\d{4}-\d\d-\d\d', inside)
+            sections.append({'head': head, 'line': n, 'first': (rng.group(1) if rng else head), 'last': (rng.group(2) or rng.group(1)) if rng else head,
+                             'dates': dates, 'entries': []}); cat = None; continue
+        m = re.match(r'^### (\w+)', l)
+        if m: cat = m.group(1); continue
+        if not sections or not l.startswith('- ') or cat is None: continue
+        b = re.match(r'^- \*\*(.+?)\*\*:?\s*', l)
+        lead, tail = (b.group(1).strip(), l[b.end():]) if b else (None, l[2:])
+        vs = entry_versions(l) if sections[-1]['head'] != '1.9.0-beta' else ['1.9.0-beta']
+        if not vs: vs = [sections[-1]['last']]  # no tag: the newest version of the section
+        sections[-1]['entries'].append((cat, lead, n, tail, vs))
+    def home(v, here):
+        """The section a version belongs to: the one whose range holds it (an entry of 1.8.61 tagged `(1.9)` belongs to 1.9.0-beta)."""
+        for sec in sections:
+            if v == sec['head'] or (sec['head'] != '1.9.0-beta' and vkey(sec['first']) <= vkey(v) <= vkey(sec['last'])): return sec
+        return here
+    for sec in sections: sec['by'] = {}
+    for sec in sections:
+        for cat, lead, n, tail, vs in sec['entries']:
+            for v in vs: home(v, sec)['by'].setdefault(v, []).append((cat, lead, n, tail))
+    for sec in sections:
+        by = sec['by']
+        first, last = vkey(sec['first']), vkey(sec['last'])
+        sec['named'] = sorted(by, key=vkey, reverse=True)
+        if sec['head'] == '1.9.0-beta': sec['unnamed'] = []; continue
+        top = vkey(sec['last'])[:2] + (vkey(sec['last'])[2],)
+        major, minor = first[0], first[1]
+        sec['unnamed'] = [f'{major}.{minor}.{k}' for k in range(first[2], last[2] + 1) if f'{major}.{minor}.{k}' not in by][::-1]
+    return path, sections
 
-FULL = '1.8.'  # versions whose every bold lead-in is listed, whatever the level
+def before_tag(text):
+    """The words of an entry with no bold lead-in up to the parenthesis that names its version: that is what the entry is about."""
+    m = re.search(r'\s*\([^()]*(?<![\w.])1\.\d+(?:\.\d+)?(?![\w.])[^()]*\)', text)
+    head = text[:m.start()].strip() if m else ''
+    return head if len(head) >= 15 else text
+
+def entry_text(cat_entries, hc, maxe):
+    """`Added: lead {cite}; lead {cite}. Fixed: ...` for the entries of one version."""
+    out, byc = [], {}
+    for cat, lead, n, tail in cat_entries: byc.setdefault(cat, []).append((lead, n, tail))
+    for cat in ('Added', 'Fixed', 'Retired'):
+        items = byc.get(cat, [])
+        if not items: continue
+        bits = []
+        for lead, n, tail in items[:maxe]:
+            t = shorten(clean(lead), 1, hc).rstrip('.:; ') if lead else shorten(clean(before_tag(tail)), 1, hc).rstrip(':; ')
+            bits.append(f'{t} {cite("docs/07-release-notes.md", n)}')
+        more = len(items) - len(bits)
+        out.append(f'{cat}: ' + '; '.join(bits) + (f'; and {more} more' if more > 0 else '') + '.')
+    return ' '.join(out)
 
 def version_history(tag, lv):
-    path, rels = releases(tag)
+    path, secs = releases(tag)
+    named = sum(len(s['named']) for s in secs); unnamed = sum(len(s['unnamed']) for s in secs)
+    top = secs[0]
     out = [front('Version history', 'Version history', '34 Version history', tag)]
     out.append('## Version history: what this file holds\n')
-    out.append(f'The version history lists every version of the harness from {rels[-1]["version"]} ({rels[-1]["date"]}) to {rels[0]["version"]} ({rels[0]["date"]}), newest first, '
-               f'{len(rels)} versions in all, from the release notes `{path}`. Each version has its date, the one-line summary of the release notes, and the bold lead-in of each item '
-               f'grouped by Added, Changed, Fixed and Retired: ' + (f'for {FULL}x every lead-in, for older versions the first {lv["bullets"]} and the number of the others ("and 3 more"); ' if lv['bullets'] else '') + f'the full text of an item is in the release notes at the code location given. '
-               f'It answers "when did X come in" and "what changed in version Y". The dates are the release notes\' own {cite(path, 1, 11)}.\n')
-    by_minor = {}
-    for r in rels: by_minor.setdefault('.'.join(r['version'].split('.')[:2]), []).append(r)
-    for minor, rs in by_minor.items():
-        out.append(f'## Version history: {minor}.x ({rs[-1]["date"]} to {rs[0]["date"]}, {len(rs)} versions)\n')
-        # one paragraph per release day, each version in it starting with its number in bold: no half-empty last line and
-        # no gap per version, so some 280 versions fit the page budget
-        day, para = None, []
-        for r in rs + [None]:
-            if r is None or r['date'] != day:
-                if para: out.append(' '.join(para) + '\n')
-                if r is None: break
-                day, para = r['date'], []
-            txt = f'**{r["version"]}** ({r["date"]}).'
-            if r['summary']: txt += ' ' + shorten(clean(r['summary']), lv['summary'], lv['summary_chars'])
-            for part, bold, plain in r['parts']:
-                heads = bold or [shorten(clean(b), 1, 10**6) for b in plain]  # an item with no bold lead-in: its first sentence
-                if not heads: continue
-                full = r['version'].startswith(FULL)  # the newest versions: every lead-in, never "and N more"
-                keep = heads if lv['bullets'] is None or full else heads[:lv['bullets']]
-                hc = max(lv['head_chars'], 80) if full else lv['head_chars']
-                items = [shorten(h if not bold else clean(h), 1, hc).rstrip('.:; ') for h in keep]
-                more = len(heads) - len(keep)
-                txt += (f' {part}: ' if part else ' ') + '; '.join(items) + (f'; and {more} more' if more > 0 else '') + '.'
-            para.append(txt + ' ' + cite(path, r['start'], r['end']))
-    return '\n'.join(out), {'versions': len(rels), 'no lead-ins': [r['version'] for r in rels if not any(b for _, b, _ in r['parts'])]}
+    out.append(f'The version history lists the versions of the harness from {secs[-1]["first"]} ({secs[-1]["dates"][0]}) to {top["head"]} ({top["dates"][0]}), newest first, '
+               f'from the release notes `{path}` at version {tag} {cite(path, 1, 9)}. In 1.8.4 the release notes were compacted: they are one section for each minor version ({len(secs)} sections), the heading of a section names its newest version and the versions it covers, '
+               f'and each entry carries the version that brought it in parentheses, like (1.8.58) {cite(path, secs[1]["entries"][3][2])}. '
+               f'The notes name {named} versions in the tags of their entries or in a heading; the others of a section\'s range have no entry of their own and are listed under the section with its heading. '
+               f'Each version has the lead-in of each of its entries, grouped by Added, Fixed and Retired, each with the line of the full entry in the release notes; an entry tagged with several versions is listed under each of them. '
+               f'The notes give the dates of a section, not of a version. The section 1.9.0-beta is the build of {tag}; its entries carry no tag or the tag (1.9). '
+               f'It answers "when did X come in" and "what changed in version Y". Why each version changed is in the file Version story.\n')
+    for sec in secs:
+        d = sec['dates']
+        span = (f'{d[0]}' + (f' to {d[-1]}' if len(d) > 1 else '')) if d else ''
+        title = f'{sec["head"]}' if sec['head'] == '1.9.0-beta' else f'{".".join(sec["head"].split(".")[:2])}.x'
+        rngtxt = '' if sec['head'] == '1.9.0-beta' else (f'versions {sec["first"]} to {sec["last"]}' if sec['first'] != sec['last'] else f'version {sec["first"]}')
+        out.append(f'## Version history: {title} ({", ".join(x for x in (rngtxt, span) if x)})\n')
+        out.append(f'The section of the release notes for {title} starts at its heading {cite(path, sec["line"])}; it names {len(sec["named"])} version' + ('s' if len(sec["named"]) != 1 else '') + ' in its entries.\n')
+        para = []
+        for v in sec['named']:
+            ents = sec['by'][v]
+            para.append(f'**{v}**. ' + entry_text(ents, lv['head'], lv['maxe']))
+        out.append('\n\n'.join(para) + '\n')
+        if sec['unnamed']:
+            out.append(f'Versions of the {title} range that no entry names, and that the compacted notes therefore describe only through their section {cite(path, sec["line"])}: '
+                       + ', '.join(f'**{v}**' for v in sec['unnamed']) + '.\n')
+    return '\n'.join(out), {'versions named': named, 'versions in range only': unnamed}
 
 # ---------- writing and fitting ----------
 
 LEVELS = {
-    '32-code-map': (code_map, [dict(sentences=2, chars=320), dict(sentences=1, chars=240), dict(sentences=1, chars=170), dict(sentences=1, chars=140), dict(sentences=1, chars=110)]),
+    '32-code-map': (code_map, [dict(sentences=2, chars=320), dict(sentences=1, chars=240), dict(sentences=1, chars=170), dict(sentences=1, chars=140), dict(sentences=1, chars=110), dict(sentences=1, chars=90), dict(sentences=1, chars=70), dict(sentences=1, chars=55, bare=True), dict(sentences=1, chars=40, bare=True), dict(sentences=1, chars=28, bare=True, tight=True)]),
     '33-test-map': (test_map, [dict(sentences=2, chars=320, classes=8), dict(sentences=1, chars=240, classes=6), dict(sentences=1, chars=200, classes=3),
-                               dict(sentences=1, chars=160, classes=0)]),
-    '34-version-history': (version_history, [dict(summary=2, summary_chars=400, bullets=None, head_chars=200),
-                                             dict(summary=1, summary_chars=300, bullets=None, head_chars=120),
-                                             dict(summary=1, summary_chars=220, bullets=None, head_chars=80),
-                                             dict(summary=1, summary_chars=200, bullets=6, head_chars=80),
-                                             dict(summary=1, summary_chars=160, bullets=4, head_chars=70),
-                                             dict(summary=1, summary_chars=140, bullets=3, head_chars=60),
-                                             dict(summary=1, summary_chars=120, bullets=3, head_chars=50),
-                                             dict(summary=1, summary_chars=110, bullets=2, head_chars=50),
-                                             dict(summary=1, summary_chars=100, bullets=2, head_chars=45),
-                                             dict(summary=1, summary_chars=90, bullets=1, head_chars=45),
-                                             dict(summary=1, summary_chars=80, bullets=1, head_chars=40)]),
+                               dict(sentences=1, chars=160, classes=0), dict(sentences=1, chars=120, classes=0), dict(sentences=1, chars=90, classes=0), dict(sentences=1, chars=70, classes=0), dict(sentences=1, chars=50, classes=0), dict(sentences=1, chars=35, classes=0)]),
+    '34-version-history': (version_history, [dict(head=200, maxe=None), dict(head=120, maxe=None), dict(head=90, maxe=None), dict(head=70, maxe=None),
+                                             dict(head=60, maxe=8), dict(head=50, maxe=6), dict(head=45, maxe=4)]),
 }
 
 def write(name, text):
@@ -631,7 +688,6 @@ def main():
         else:
             print(f'{name}: still over its budget at the shortest level')
         if info.get('no docstring'): print(f'  without a module docstring ({len(info["no docstring"])}): ' + ', '.join(info['no docstring']))
-        if info.get('no lead-ins'): print(f'  versions with no bold lead-in: ' + ', '.join(info['no lead-ins']))
 
 if __name__ == '__main__':
     main()

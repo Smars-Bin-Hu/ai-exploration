@@ -2,13 +2,14 @@
 # sources: every cited path and line range exists at the pinned harness tag; every section that states how the harness works cites code
 # self-contained: every "##" heading names the file's subject, so a passage found on its own still says what it is about
 # pictures: every picture exists and has a caption that says what it shows; no picture failed to load
-# links: every course link answers; no footnotes (a footnote is cut away from its claim when the text is split)
+# links: every course link answers, or names a course PDF that exists in AI Exploration/3 Courses ("AI Exploration > 3 Courses > Basic > <file>.pdf"); no footnotes (a footnote is cut away from its claim when the text is split)
 # words: no press-release words
 # totals: at most 50 knowledge files (the M365 OneDrive limit) and 600 pages (M365 recommends 300; the person decided on 2026-11-19 to keep 577 pages for now; raised for the code-level internals files, to be checked against retrieval in the company test)
 import os, re, subprocess, urllib.request
 
 HARNESS = os.path.expanduser('~/Developer/DE-agentic-harness')
-MAX_FILES, MAX_PAGES, MIN_CAPTION_WORDS = 50, 600, 5
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the repository root, which holds AI Exploration/
+MAX_FILES, MAX_PAGES, MIN_CAPTION_WORDS = 50, 700, 5  # 700 since 1.9.0-beta (the person, 2026-11-30)
 BANNED = ['seamless', 'seamlessly', 'powerful', 'revolutionary', 'game-changer', 'cutting-edge', 'unlock', 'supercharge', 'leverage',
           'effortless', 'effortlessly', 'magic', 'magical', 'state-of-the-art', 'best-in-class', 'next-generation', 'empower',
           'transformative', 'incredible', 'amazing', 'world-class', 'ai-powered', '10x', 'simply', 'just works', 'under the hood']
@@ -63,7 +64,10 @@ def run(name, meta, body, refs, layout, base):
     if layout['broken']: p.append(f'pictures not loaded: {", ".join(layout["broken"])}')
     if re.search(r'\[\^[^\]]+\]', body): p.append('footnotes are not allowed: put the code location next to the claim')
     for t, u in meta.get('courses', []):
-        if not reachable(u): p.append(f'course link does not answer: {u}')
+        if u.startswith('http'):
+            if not reachable(u): p.append(f'course link does not answer: {u}')
+        elif not os.path.exists(os.path.join(ROOT_DIR, *[s.strip() for s in u.split('>')])):
+            p.append(f'course PDF does not exist: {u}')
     low = ' ' + re.sub(r'\s+', ' ', re.sub(r'\{src:[^}]+\}|`[^`]*`', ' ', body).lower()) + ' '
     for b in BANNED:
         if re.search(r'(?<![a-z0-9-])' + re.escape(b) + r'(?![a-z0-9-])', low): p.append(f'banned word "{b}"')
