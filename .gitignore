@@ -5,7 +5,7 @@ desktop.ini
 .venv/
 __pycache__/
 
-# Local only, never committed: the video work area of studio/production (voice, TTS, fonts, video-out).
+# Local only, never committed: agent work files.
 .claude/
 
 # The Guide PDFs: downloaded from the Guide repository's Release by tools/get-guide.ps1, not kept in git.
