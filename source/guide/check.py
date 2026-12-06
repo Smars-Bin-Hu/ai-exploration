@@ -9,11 +9,11 @@ import os, re, subprocess, urllib.request
 
 HARNESS = os.path.expanduser('~/Developer/DE-agentic-harness')
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the repository root, which holds AI Exploration/
-MAX_FILES, MAX_PAGES, MIN_CAPTION_WORDS = 50, 700, 5  # 700 since 1.9.0-beta (the person, 2026-11-30)
+MAX_FILES, MAX_PAGES, MIN_CAPTION_WORDS = 50, 800, 5  # 800 since 1.9.8 (the person, 2026-12-06)
 BANNED = ['seamless', 'seamlessly', 'powerful', 'revolutionary', 'game-changer', 'cutting-edge', 'unlock', 'supercharge', 'leverage',
           'effortless', 'effortlessly', 'magic', 'magical', 'state-of-the-art', 'best-in-class', 'next-generation', 'empower',
           'transformative', 'incredible', 'amazing', 'world-class', 'ai-powered', '10x', 'simply', 'just works', 'under the hood']
-LAYERS = ('overview', 'concept', 'how-to', 'reference', 'idea')
+LAYERS = ('overview', 'concept', 'how-to', 'reference', 'idea', 'history')  # history: 90 Release notes, 91 Lessons and solutions
 _lines = {}
 
 def file_lines(tag, path):
@@ -52,6 +52,7 @@ def run(name, meta, body, refs, layout, base):
         if rng:
             m = re.fullmatch(r'L(\d+)(?:-L(\d+))?', rng)
             if not m: p.append(f'bad line range "{rng}" (use #L10 or #L10-L40)')
+            elif m.group(2) and int(m.group(2)) < int(m.group(1)): p.append(f'{path}: line range {rng} runs backwards')
             elif int(m.group(2) or m.group(1)) > total: p.append(f'{path} has only {total} lines, cited {rng}')
     for head, text in sections(body):
         if head is None: continue
