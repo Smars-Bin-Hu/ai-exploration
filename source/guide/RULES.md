@@ -92,3 +92,11 @@ Plain, exact English. Short sentences. Name the real thing: the file, the comman
 - `python3 source/guide/build.py <name>` passes.
 - Open `source/guide/_pages/<name>/full.png` and look at it.
 - Read the text back as the agent would: `pandoc source/guide/_build/<name>.md -t plain` (the text the PDF holds). Every section must still make sense on its own. The knowledge is PDF only: a DOCX copy lost every link in the pilot.
+
+## Done for a new harness tag
+
+When the Guide is re-pinned to a new harness tag, run the stand-in test before it is delivered (the person, 2026-12-06):
+
+- Re-check `questions.md` against the code at the new tag, and add questions for what the new versions changed.
+- An agent that sees only the text of the PDFs and `AGENT.md`, never the key, answers every question; a separate agent grades the answers against the key and the code at the tag.
+- Each wrong answer is fixed in the Guide (or in the key, when the key is wrong) and asked again, or its reason is written in the delivery. The first run on 1.9.8 is in the goal folder `.claude/loops/2026-11-30-guide-1-9/` (DELIVERY.md, test report).
