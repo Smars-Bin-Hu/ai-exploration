@@ -23,12 +23,12 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#141414}
 <!-- person -->
 <rect x="20" y="50" width="340" height="250" rx="6" class="person"/>
 <text x="38" y="82" class="t">Person: starts it</text>
-<text x="38" y="112" class="n">Start form on the task page,</text>
+<text x="38" y="112" class="n">Subagents window on the task page,</text>
 <text x="38" y="136" class="n">or <tspan class="f">harness task autorun on</tspan></text>
-<text x="38" y="168" class="n">scheduler and worker model,</text>
-<text x="38" y="192" class="n">compact percent, minutes,</text>
-<text x="38" y="216" class="n">spend limit; types the code</text>
-<text x="38" y="252" class="k">Start sets Allow all, compacts,</text>
+<text x="38" y="168" class="n">main model and worker model,</text>
+<text x="38" y="192" class="n">compact percent; no code,</text>
+<text x="38" y="216" class="n">no time limit, no step limit</text>
+<text x="38" y="252" class="k">Start compacts if it pays,</text>
 <text x="38" y="276" class="k">sends /harness-autorun</text>
 
 <rect x="20" y="520" width="340" height="200" rx="6" class="person"/>
@@ -47,8 +47,8 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#141414}
 <text x="440" y="164" class="n">ticks the step, writes TASK.md and one LOG.md line</text>
 <text x="440" y="200" class="n">may write only:</text>
 <text x="440" y="226" class="f">TODO.md  TASK.md  LOG.md  QUESTIONS.md</text>
-<text x="440" y="262" class="n">no open step left: asks all questions once,</text>
-<text x="440" y="286" class="n">then the independent check,</text>
+<text x="440" y="262" class="n">a step it cannot settle is parked;</text>
+<text x="440" y="286" class="n">all questions are asked at once; last check,</text>
 <text x="440" y="310" class="n">then <tspan class="f">task promote --dry-run</tspan>, and stops</text>
 <text x="440" y="346" class="k">a Claude model (the board refuses any other)</text>
 
@@ -82,7 +82,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#141414}
 <text x="1150" y="472" class="t">Board relay, about once a second</text>
 <text x="1150" y="494" class="c">modules/task/autorun_relay.py</text>
 <text x="1150" y="530" class="n">chat idle 15 s: sends a fixed message, same model</text>
-<text x="1150" y="562" class="n">turn in error: waits 60, 300, 900 s;</text>
+<text x="1150" y="562" class="n">turn in error: waits 60, 300 s;</text>
 <text x="1150" y="586" class="n">3 errors in a row: stop <tspan class="f">error</tspan></text>
 <text x="1150" y="618" class="n">context at the compact percent: ends the turn,</text>
 <text x="1150" y="642" class="n">sends /compact, then relays (a pit stop)</text>
@@ -103,6 +103,6 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#141414}
 
 <!-- files -->
 <text x="20" y="770" class="h">FILES</text>
-<text x="100" y="770" class="f">TODO.md [ ] [x] [?]   QUESTIONS.md   .task/autorun.json (models, limit)   .task/autorun-run.jsonl (ledger)   .task/task.json → autorun</text>
+<text x="100" y="770" class="f">TODO.md [ ] [x] [?]   QUESTIONS.md   .task/autorun.json (picks)   .task/autorun-run.jsonl (ledger)   .task/task.json → autorun</text>
 <text x="20" y="794" class="k">Dashed: control (who calls or wakes whom). Solid: what comes back.</text>
 </svg>

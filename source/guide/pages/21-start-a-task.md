@@ -4,8 +4,6 @@ subject: Start a task
 layer: how-to
 file: 21 Start a task and give it the requirement
 harness_tag: 1.7.45
-course: The book · 5.2 The agent writes the requirement, the person confirms it | https://smarshu.com/book/read/5-2-requirements.html
-course: The book · 5.1 Manage tasks, not chats | https://smarshu.com/book/read/5-1-tasks.html
 ---
 ## Start a task: before you start
 

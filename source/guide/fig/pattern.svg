@@ -66,7 +66,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#141414}
 
 <!-- lifecycle -->
 <line x1="20" y1="350" x2="1780" y2="350" stroke="#d6d6d2" stroke-width="1.5"/>
-<text x="20" y="388" class="h">THE LIFECYCLE · bold border: a move the person makes (a write-back task is closed by the board)</text>
+<text x="20" y="388" class="h">THE LIFECYCLE · bold border: a move the person makes (a promote does not close a task: the person accepts)</text>
 
 <rect x="30" y="430" width="190" height="64" rx="32" class="pill"/>
 <text x="125" y="469" class="n" text-anchor="middle">Opened</text>
@@ -81,7 +81,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#141414}
 <text x="1165" y="458" class="n" text-anchor="middle">Write-back</text>
 <text x="1165" y="482" class="n" text-anchor="middle">approved</text>
 <rect x="1330" y="430" width="190" height="64" rx="32" class="pill"/>
-<text x="1425" y="469" class="n" text-anchor="middle">Written back</text>
+<text x="1425" y="469" class="n" text-anchor="middle">Promoted</text>
 <rect x="1590" y="430" width="190" height="64" rx="32" class="pp"/>
 <text x="1685" y="469" class="n" text-anchor="middle">Closed</text>
 
@@ -91,7 +91,7 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#141414}
 <path d="M1000,462 H1048" class="tr" marker-end="url(#a)"/>
 <path d="M1280,462 H1328" class="tr" marker-end="url(#a)"/>
 <path d="M1520,462 H1588" class="tr" marker-end="url(#a)"/>
-<text x="1555" y="420" class="k" text-anchor="middle">the board</text>
+<text x="1555" y="420" class="k" text-anchor="middle">the person accepts</text>
 <text x="900" y="528" class="k" text-anchor="middle">tasks that change a repository</text>
 
 <rect x="800" y="580" width="200" height="64" rx="32" class="pill"/>
