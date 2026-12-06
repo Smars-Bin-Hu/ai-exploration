@@ -63,7 +63,7 @@ A proposal the board does not press shows as a card headed "The agent proposes. 
 
 ## Super agent: accounts, the daily limit and the recharge
 
-The super chat spends at most `super.daily_credits` Credits a local day (50 by default; `0` refuses every turn) {src:.harness/policies/task.json#L26-L28}. The spend is the larger of the usage of the ended turns and the usage in the chat's events file; a battery shows what is left, and each answer shows what it cost; at the limit the board sends the chat nothing new, while notes, messages and buttons go on. A button adds 25 or 50 Credits for today only, 200 a day at most, for the paired browser {src:.harness/engine/modules/task/superbrain.py#L358-L371}. The day's accounts say what each answer cost and who gave it: `code` (what the board answered itself, never priced), `super` (one turn, by kind, with its Credits) and `asked` (a question to a task's own chat). A direct message to a task spends that task's chat, not this limit.
+The super chat has a limit of `super.daily_credits` Credits a local day (50 by default; `0` refuses every turn), checked before each turn, so the turn that crosses it is still spent {src:.harness/policies/task.json#L26-L28} {src:.harness/engine/modules/task/superbrain.py#L992-L1064}. The spend is the larger of the usage of the ended turns and the usage in the chat's events file; a battery shows what is left, and each answer shows what it cost; at the limit the board sends the chat nothing new, while notes, messages and buttons go on. A button adds 25 or 50 Credits for today only, 200 a day at most, for the paired browser {src:.harness/engine/modules/task/superbrain.py#L358-L371}. The day's accounts say what each answer cost and who gave it: `code` (what the board answered itself, never priced), `super` (one turn, by kind, with its Credits) and `asked` (a question to a task's own chat). A direct message to a task spends that task's chat, not this limit.
 
 ## Super agent: context, one chat a day and a new chat after idle
 
@@ -205,7 +205,7 @@ The home follows the archive: before a turn the board's tidy removes a fact that
 
 ## Super agent: limits
 
-- **The board presses without judging the words;** whether the person asked is asked of the model only {src:.harness/engine/modules/task/superexec.py#L1-L16}.
+- **The board presses without judging the words,** Close and Accept among its 18 buttons; whether the person asked is asked of the model only {src:.harness/engine/modules/task/superexec.py#L1-L16}.
 - **Some presses have no way back** (stop, retry, compact, dismiss action, save report, a message after the hold, an archive that ran) {src:.harness/engine/modules/task/superundo.py#L1-L13}.
 - **The agent changes its own home with no press of the person;** the person can undo it afterwards {src:.harness/engine/modules/task/supermemory.py#L1-L29}.
 - **Any person's prompt starting with `/harness-super` sets the mark,** not only the first, and it lasts for the session: typed in a task's own chat, it makes that chat read only for good {src:.harness/engine/modules/gate/superagent.py#L39-L44}.

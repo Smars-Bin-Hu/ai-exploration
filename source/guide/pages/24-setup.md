@@ -101,7 +101,7 @@ Only Copilot (SDK) sessions are supported: the sessions with Copilot picked in t
 
 ## Setup: why it is built this way
 
-**A wizard, not a chat.** The wizard needs no agent, so it spends no request and does not rely on the model {src:.harness/engine/core/setup.py#L1-L3}. **Fail closed, and a list outside the workspace.** A guardrail that cannot decide does not pass: when the engine cannot load, commands and writes are refused, not let through. The accepted list lives in the home folder: one the agent could rewrite would accept anything {src:.harness/engine/integrity.py#L1-L9}. The full decision is in the file 36 Design decisions.
+**A wizard, not a chat.** The wizard needs no agent, so it spends no request and does not rely on the model {src:.harness/engine/core/setup.py#L1-L3}. **Fail closed, and a list outside the workspace.** A guardrail that cannot decide does not pass: when the engine cannot load, commands and writes are refused, not let through, and reads go on. The accepted list lives in the home folder: one the agent could rewrite would accept anything {src:.harness/engine/integrity.py#L1-L9}. The full decision is in the file 36 Design decisions.
 
 ## Setup: common questions
 

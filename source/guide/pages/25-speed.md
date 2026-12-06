@@ -13,6 +13,8 @@ A hook call starts no Python process while the board's judging service answers i
 
 ## Speed: what happens when the board is closed, slow or busy
 
+All of this is about the chats the board makes. A chat opened in the VS Code editor has no hooks at all, board open or closed: nothing judges its calls {src:docs/14-not-supported.md#L9}.
+
 When the service gives no signed answer, the extension starts one `python -S .harness/engine/launch.py` for that call. `launch.py` asks the service once more and then loads the engine and judges in its own process {src:.github/extensions/harness/hooks.mjs#L260-L331} {src:.harness/engine/launch.py#L45-L75}. The cases:
 
 - **Board closed:** the service removes `hookserve.json` when it stops, so the extension starts `launch.py` at once and every call pays the cost of loading the engine again {src:.harness/engine/modules/task/hookserve.py#L274-L327} {src:.github/extensions/harness/hooks.mjs#L163-L201}. The guard that stops a turn nobody judges runs in the board (file 15), so with the board closed nothing stops such a turn {src:.harness/engine/modules/task/judgeguard.py#L1-L7}.

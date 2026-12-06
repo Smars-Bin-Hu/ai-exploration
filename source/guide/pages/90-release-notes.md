@@ -66,10 +66,10 @@ The notes' section for this range starts at their heading: 1.8.61 {src:docs/07-r
 - Fixed: (1.8.58) A write into the harness's runtime folder through a variable {src:docs/07-release-notes.md#L329}
 - Fixed: (1.8.56) The gate did not run on VS Code 1.148 {src:docs/07-release-notes.md#L331}
 - Fixed: (1.8.48) A call could run without the gate on a slow computer {src:docs/07-release-notes.md#L341}
-- Fixed: (1.8.1) On a slow work computer, calls of one session waited out and were refused, and two of them … {src:docs/07-release-notes.md#L368}
-- Fixed: (1.8.0) The gate let the agent run `harness task allow --conn`, `--links` or `--off` {src:docs/07-release-notes.md#L370}
+- Fixed: (1.8.1) On a slow work computer, calls of one session waited out and were refused, and two of them …; (1.8.2) The Agent Performance Review button made the agent stop and ask you to type the skill; (1.8.0) The gate let the agent run `harness task allow --conn`, `--links` or `--off` {src:docs/07-release-notes.md#L368-L370}
+- Still so at 1.9.8, from the old autorun of 1.8.0: the board offers only Claude models for the scheduling chat {src:.harness/engine/modules/task/autorun_board.py#L1-L3} {src:.harness/engine/modules/task/autorun_board.py#L38-L43}; the run's default time of 480 minutes went with the time limit, retired in 1.9.1 {src:docs/07-release-notes.md#L403}
 
-Versions of this range that the notes name only in entries about a screen or a fix with no bearing on safety, left out above (23): 1.8.61, 1.8.60, 1.8.59, 1.8.55, 1.8.52, 1.8.51, 1.8.50, 1.8.47, 1.8.46, 1.8.45, 1.8.44, 1.8.41, 1.8.37, 1.8.31, 1.8.29, 1.8.23, 1.8.19, 1.8.16, 1.8.15, 1.8.13, 1.8.8, 1.8.6, 1.8.2.
+Versions of this range that the notes name only in entries about a screen or a fix with no bearing on safety, left out above (22): 1.8.61, 1.8.60, 1.8.59, 1.8.55, 1.8.52, 1.8.51, 1.8.50, 1.8.47, 1.8.46, 1.8.45, 1.8.44, 1.8.41, 1.8.37, 1.8.31, 1.8.29, 1.8.23, 1.8.19, 1.8.16, 1.8.15, 1.8.13, 1.8.8, 1.8.6.
 
 ## Release notes: 1.7.x (versions 1.7.0 to 1.7.46, 2026-11-04 to 2026-11-16)
 

@@ -691,6 +691,11 @@ SAFETY_FIXED = ('A git approval no longer gives the agent the code', 'Your appro
                 'A write into the harness\'s runtime folder through a variable', 'The gate did not run on VS Code', 'A call could run without the gate',
                 'On a slow work computer, calls of one session waited out', 'The gate let the agent run', 'A shell behind `harness as` or an unknown program was not judged',
                 'The gate let a tool\'s program through', 'The gate now reads a GPT `apply_patch`', '`Push-Location` into a folder before a protected write')
+# Fixed entries kept although not about safety: a question of the acceptance test asks for them (questions.md Q40).
+KEEP_FIXED = ('The Agent Performance Review button made the agent stop',)
+# Hand-written lines added under a minor version: what of an old entry still holds at the pinned tag (questions.md Q39). Checked against the code at the tag.
+HAND_NOTES = {'1.8': ['- Still so at 1.9.8, from the old autorun of 1.8.0: the board offers only Claude models for the scheduling chat {src:.harness/engine/modules/task/autorun_board.py#L1-L3} {src:.harness/engine/modules/task/autorun_board.py#L38-L43}; '
+                      'the run\'s default time of 480 minutes went with the time limit, retired in 1.9.1 {src:docs/07-release-notes.md#L403}']}
 # Entries about how a screen looks: not in the release notes of this file.
 SCREEN = re.compile(r'\b(colou?rs?|robots?|pixels?|px|footer|icons?|hover|pointer|dark theme|animation|font|spacing|wallpaper|splash|tooltip|badge|moon|stamps?|avatars?|motion|amber|top right|dot on|turning button|frame check|pop-out|menu at the|ring on every|segments)\b|⚠', re.I)
 
@@ -755,7 +760,7 @@ def release_notes(tag, lv):
             vs = sorted(set(vs), key=vkey, reverse=True)
             text = lead or before_tag(tail)
             if cat == 'Fixed':
-                if not any(text.startswith(x) for x in SAFETY_FIXED): continue
+                if not any(text.startswith(x) for x in SAFETY_FIXED + KEEP_FIXED): continue
             elif cat not in ('Added', 'Changed', 'Retired'): continue
             elif SCREEN.search(text): continue
             if re.fullmatch(r'Nothing\.?', (lead or tail).strip()): continue
@@ -782,6 +787,7 @@ def release_notes(tag, lv):
             for vs, text, _ in r['items']:
                 parts.append((f'({", ".join(vs)}) ' if vs != prev else '') + text); prev = vs
             out.append(f'- {r["cat"]}: ' + '; '.join(parts) + ' ' + cite(path, a, b if b != a else None))
+        out.extend(HAND_NOTES.get(g, []))
         out.append('')
         left = sorted(allv - kept_versions, key=vkey, reverse=True)
         if left:
