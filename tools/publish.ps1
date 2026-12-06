@@ -4,8 +4,8 @@
 
 .DESCRIPTION
   Five items, two kinds:
-    From git, mirrored (the destination ends up identical, files only it has are deleted):
-      2 Ask the Harness Guide, 3 Courses
+    Mirrored (the destination ends up identical, files only it has are deleted):
+      2 Ask the Harness Guide (its PDFs come from .\tools\get-guide.ps1, not from git), 3 Courses
     Made on this computer, copied only (nothing is deleted at the destination, and a file that is newer
     at the destination is left alone):
       0 MUST READ.pdf, 1 Showcase, 4 Install the harness
@@ -119,6 +119,12 @@ if ($Pull) {
     if ($dirty) { throw "The clone has changed tracked files. Commit or discard them first:`n$dirty" }
     git -C $Repo pull --ff-only
     if ($LASTEXITCODE -ne 0) { throw 'git pull failed.' }
+}
+
+# The Guide PDFs are not in git: an empty pdf folder here would empty it on SharePoint too.
+$guidePdf = Join-Path $Source '2 Ask the Harness Guide\Knowledge\pdf'
+if (-not (Test-Path -LiteralPath $guidePdf) -or @(Get-ChildItem -LiteralPath $guidePdf -Filter *.pdf -File).Count -eq 0) {
+    throw "No Guide PDFs in $guidePdf. Run .\tools\get-guide.ps1 -Apply first."
 }
 
 $Dest = Get-DestinationFolder

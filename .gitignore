@@ -1,22 +1,17 @@
-.venv/
 .DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.venv/
 __pycache__/
 
-# build scratch
-source/start-here/_pages/
-source/start-here/_twin.*
-source/showcase/_pages/
-source/showcase/_twin-*
-source/install/_pages/
-source/install/_twin.*
-source/install/_measure.*
-source/install/_crops/
-source/deep-dive/topics/*/_pages/
-source/deep-dive/topics/*/_twin.*
-source/deep-dive/topics/*/_draft.pdf
+# Local only, never committed: the video work area of studio/production (voice, TTS, fonts, video-out).
+.claude/
 
-# company only: made and edited on the company computer, never committed; tools/publish.ps1 copies them to SharePoint.
-# Builds on this machine may still write them here (the Why deck, Install and MUST READ PDFs): they stay local.
+# The Guide PDFs: downloaded from the Guide repository's Release by tools/get-guide.ps1, not kept in git.
+AI Exploration/2 Ask the Harness Guide/Knowledge/pdf/
+
+# Company only: made and edited on the company computer, never committed; tools/publish.ps1 copies them to SharePoint.
 AI Exploration/0 MUST READ.pdf
 AI Exploration/1 Showcase/
 AI Exploration/4 Install the harness/
