@@ -9,6 +9,7 @@ So every file has two readers. **The agent** sees text only, in passages cut out
 - Anything in the harness repository at the pinned tag is a source: the code, tests, policies, agent and skill files, `docs/`, the screenshots in `docs/images/`, the git history. Read with `git -C ~/Developer/DE-agentic-harness show <harness_tag>:<path>` (the tag in the page's front matter; 1.9.0-beta now).
 - **How to use** may follow the harness `docs/`. **How it works and whether it is safe** must be checked against the code: the docs are not always exact. Example: `docs/02-features.md` says the agent never fills the confirmation line of `REQ.md`; the code reads that line as text, and the agent's edit tools may write it.
 - The facts of `source/deep-dive/topics/04-task/NOTES.md` were fact-checked three times against 1.7.41; use them only as leads, and check each against the code at the pinned tag.
+- Facts about GitHub Copilot, Claude Code and Codex come only from `docs/16-features-and-pain-points.md` at the pinned tag, cited at the row, and are stated with their check date ("checked 2026-12-06"), because vendor facts age. Add no vendor fact of your own and open no web page for one.
 - Never invent. What the code does not show, do not say.
 
 ## The three layers

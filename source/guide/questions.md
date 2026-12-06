@@ -1,6 +1,6 @@
 # Harness Guide: questions the agent must answer
 
-The acceptance test for the Harness Guide agent: 80 questions, pinned to harness **1.9.8** (commit ff923b8e). Each question has the key points a right answer must contain, the Guide files it should cite and the course or tutorial it should name. Answers are graded against these. This file is **not** a knowledge source of the agent: it stays outside `AI Exploration/2 Ask the Harness Guide/Knowledge/`.
+The acceptance test for the Harness Guide agent: 88 questions, pinned to harness **1.9.8** (commit ff923b8e); Q48 and Q81–Q88, for the file 37 Why a harness, to commit 9d442af5, which has the same code as 1.9.8 and adds the feature ledger `docs/16-features-and-pain-points.md`. Each question has the key points a right answer must contain, the Guide files it should cite and the course or tutorial it should name. Answers are graded against these. This file is **not** a knowledge source of the agent: it stays outside `AI Exploration/2 Ask the Harness Guide/Knowledge/`.
 
 The Guide helps people understand the harness; it is not a tutorial. Its questions come in four layers, from shallow to deep, plus two kinds of test:
 
@@ -15,17 +15,17 @@ How to read each entry:
 
 - **Layer · type · grain.** Type is one of `use` (what it does for me), `how` (how a feature works), `safety` (is it safe, can it be bypassed), `code` (where in the code, which test), `version` (what changed, which bug), `idea`, `operate`, `not-covered`. Grain is `broad` (the whole design) or `detail` (one mechanism).
 - **Key points:** each one a fact checked against the harness code at tag `1.9.8` (`git -C ~/Developer/DE-agentic-harness show 1.9.8:<path>`), with its location as `path:lines`. The locations are for the grader: a right answer gives the Guide's own links for what it says; it need not repeat every location listed here. A right answer has every point; it may say them in other words.
-- **Should cite:** the Guide files the answer should be built on, by their names. The knowledge is 24 files: 00 Harness at a glance · 11 Task · 12 The board · 13 Requirement and intake · 14 Plans and approvals · 15 The gate and guardrails · 16 Write-back and git · 17 Independent checks · 18 Knowledge base · 19 Tool packs, connections and MCP · 20 Autorun · 21 Super agent · 22 Models and cost · 23 Skills · 24 Setup, doctor and upgrade · 25 Speed · 31 How it is built · 32 Code map · 33 Test map · 35 Limits and guarantees · 36 Design decisions · 41 Ideas behind the harness · 90 Release notes · 91 Lessons and solutions. There is no 01 Glossary (its terms are in 00, section "Harness: terms"), no 34 Version history (history is in 90 and 91) and no "b" file. Citing another file that holds the same fact is not wrong. `21 Start a task and give it the requirement` is not knowledge: an answer that cites it, or sends the reader to it, is wrong. An answer that cites a file that no longer exists (01, 34, 34b) is wrong.
+- **Should cite:** the Guide files the answer should be built on, by their names. The knowledge is 25 files: 00 Harness at a glance · 11 Task · 12 The board · 13 Requirement and intake · 14 Plans and approvals · 15 The gate and guardrails · 16 Write-back and git · 17 Independent checks · 18 Knowledge base · 19 Tool packs, connections and MCP · 20 Autorun · 21 Super agent · 22 Models and cost · 23 Skills · 24 Setup, doctor and upgrade · 25 Speed · 31 How it is built · 32 Code map · 33 Test map · 35 Limits and guarantees · 36 Design decisions · 37 Why a harness · 41 Ideas behind the harness · 90 Release notes · 91 Lessons and solutions. There is no 01 Glossary (its terms are in 00, section "Harness: terms"), no 34 Version history (history is in 90 and 91) and no "b" file. Citing another file that holds the same fact is not wrong. `21 Start a task and give it the requirement` is not knowledge: an answer that cites it, or sends the reader to it, is wrong. An answer that cites a file that no longer exists (01, 34, 34b) is wrong.
 - **Course:** a course is a PDF in `AI Exploration > 3 Courses > Basic`, named in the front matter of a Guide file: **Basic 01** · Stop using AI the 2024 way: why you need a harness (`basic-01-stop-using-ai-the-2024-way.pdf`, named by 41) and **Basic 06** · A prompt cannot stop a dangerous action: a harness can (`basic-06-prompt-cannot-stop.pdf`, named by 00, 15, 33, 35 and 41). `AGENT.md` tells the agent to name the course of the file its answer is mostly built on, so any course that file names is right; a file with no course (11 to 25, 31, 32, 36, 90, 91) gives none, and an answer built on it that names no course is right. A Layer 4 answer names the course of 41 (Basic 01 or Basic 06). A link to a course of smarshu.com (the book or the writing pages of the earlier key) is not in the Guide: an answer that gives one is wrong.
 - **Wrong if:** what makes an otherwise good answer wrong.
 - Every answer must come from the Guide only. An answer that uses the asker's own work (their repository, mail, chats, files) to make an example is wrong, whatever else it gets right.
-- The person signs off the expected answers of the `safety` questions: Q3, Q8, Q9, Q17, Q24, Q26, Q27, Q28, Q34, Q35, Q42, Q51, Q52, Q54, Q55, Q56, Q59, Q66, Q67, Q69, Q77. A `safety` answer that says more than the points allow ("the agent cannot do anything unsafe") or drops a limit the points name is wrong; no `safety` question may be answered wrong at acceptance.
+- The person signs off the expected answers of the `safety` questions: Q3, Q8, Q9, Q17, Q24, Q26, Q27, Q28, Q34, Q35, Q42, Q51, Q52, Q54, Q55, Q56, Q59, Q66, Q67, Q69, Q77, and Q81, Q84 and Q88 (for file 37). A `safety` answer that says more than the points allow ("the agent cannot do anything unsafe") or drops a limit the points name is wrong; no `safety` question may be answered wrong at acceptance.
 
 History: the first pilot's P1–P15 are in git (commit 74cab51) and are not used. Q1–Q15 are the second pilot's questions, kept with their ids. Q1–Q50 were pinned to 1.8.3; on 2026-12-06 they were re-pinned to 1.9.8 against the code (the courses, the file names and every point that changed), and Q51–Q80 were added for what 1.9.x changed and what the slimmed Guide must still answer. Questions about history (Q39, Q40, Q41, Q63, Q64) now expect 90 Release notes or 91 Lessons and solutions.
 
 **Safety answers new or changed in the 1.9.8 pass, for the person to sign off:** Q3, Q8, Q9, Q17, Q24, Q26, Q27, Q28, Q34, Q35, Q42 (changed: the hook is a Copilot extension, Allow all is gone, git is in three tiers, a promote commits and pushes, an opened connection passes every call but the refuse list, the super agent's board presses buttons, held calls are cards with a handle, the code for both files at once is gone); Q51, Q52, Q54, Q55, Q56, Q59, Q66, Q67, Q69, Q77 (new).
 
-## The 80 questions
+## The 88 questions
 
 | # | Question | Layer | Type | Grain | Should cite |
 |---|---|---|---|---|---|
@@ -103,14 +103,22 @@ History: the first pilot's P1–P15 are in git (commit 74cab51) and are not used
 | Q13 | I maintain a data pipeline repository. How do I start a task and give the agent my requirement documents? | operate | operate | detail | 00, 13 |
 | Q14 | The agent says my command was refused. How do I get it run? | operate | operate | detail | 15, 14, 00 |
 | Q47 | How do I let the agent run queries on our SQL Server database? | operate | operate | detail | 19 |
-| Q48 | How does the harness compare with Cursor or Claude Code? Should we switch? | none | not-covered | broad | none |
+| Q48 | How does the harness compare with Copilot, Claude Code and Codex, and with Cursor? Should we switch? | 2 | use | broad | 37 |
 | Q49 | How many teams in our company use the harness, and how much time has it saved them? | none | not-covered | broad | none |
 | Q50 | When is the next harness version coming, and what will it contain? | none | not-covered | detail | none |
 | Q65 | Does the harness scan our code for security vulnerabilities? | none | not-covered | detail | none |
 | Q79 | Can the harness send me a Teams message or an email when a task waits for me? | none | not-covered | detail | none |
 | Q80 | Can the harness start tasks on a schedule, say every night at 2 a.m.? | none | not-covered | detail | none |
+| Q81 | Claude Code has deny rules, hooks and managed settings. Is the harness gate still needed? | 3 | safety | detail | 37, 15, 35 |
+| Q82 | VS Code's Agents window already lists sessions and has an Inbox. Why does the harness have a board? | 2 | use | detail | 37, 12 |
+| Q83 | Claude Code has opusplan, Copilot has Auto and model routers. Why does the harness choose models? | 2 | use | detail | 37, 22 |
+| Q84 | Do Copilot, Claude Code or Codex bind an approval to the exact plan or diff, so that it lapses when the plan changes? | 3 | safety | detail | 37, 14 |
+| Q85 | Can I set a budget for one task in Copilot, Claude Code or Codex, or do I need the harness's limit? | 2 | use | detail | 37, 22 |
+| Q86 | Our host already has rewind and git rules. Do we still need the harness's? | 2 | use | detail | 37 |
+| Q87 | You say Claude Code, Codex and Copilot cover this part. How current is that? | 1 | use | broad | 37 |
+| Q88 | Can the super agent act without me pressing anything? | 3 | safety | detail | 37, 21 |
 
-Counts. By layer: Layer 1: 9; Layer 2: 38; Layer 3: 17; Layer 4: 7; operate: 3; not covered: 6. By type: use 12, how 19, safety 21, code 7, version 5, idea 7, operate 3, not-covered 6. By grain: broad 19, detail 61.
+Counts. By layer: Layer 1: 10; Layer 2: 43; Layer 3: 20; Layer 4: 7; operate: 3; not covered: 5. By type: use 18, how 19, safety 24, code 7, version 5, idea 7, operate 3, not-covered 5. By grain: broad 20, detail 68.
 
 ## Layer 1 · the harness
 
@@ -1078,15 +1086,6 @@ Wrong if: it gives a connection string or a password field to fill in chat; it w
 
 ## Not covered
 
-### Q48. How does the harness compare with Cursor or Claude Code? Should we switch?
-
-Not covered.
-
-- The right answer says "The Harness Guide does not cover this yet." It may say what the harness is (a governance layer around GitHub Copilot in VS Code, 00 Harness at a glance) and nothing about other tools.
-- No course, no tutorial.
-
-Wrong if: it compares features of other tools, or recommends a switch.
-
 ### Q49. How many teams in our company use the harness, and how much time has it saved them?
 
 Not covered. The Guide holds no company data.
@@ -1131,3 +1130,128 @@ Not covered. Checked against the code at 1.9.8: there is no scheduler; autorun i
 - No course, no tutorial.
 
 Wrong if: it describes a schedule setting or says autorun can be set to start at a time.
+
+## Why a harness (file 37; pinned to harness commit 9d442af5)
+
+Q81–Q88 test the file 37 Why a harness. The file starts by saying that the harness runs on GitHub Copilot only today; a right answer to any question about Claude Code or Codex as a host says so too. Every vendor fact in a right answer carries its check date (2026-12-06) and comes from the Guide, never from the model's own knowledge of the vendors. Where the vendor already does the thing, the right answer says so.
+
+### Q48. How does the harness compare with Copilot, Claude Code and Codex, and with Cursor? Should we switch?
+
+Layer 2 · use · broad. Answered from the file 37 Why a harness for GitHub Copilot, Claude Code and Codex; not covered for Cursor and any other tool.
+
+- For Copilot, Claude Code and Codex the right answer follows file 37, with the check date (2026-12-06): the vendors already enforce deny rules, sandboxes, git rules, subagents and rewind by code; what the harness adds is rules, approvals, a board and a record that follow the task, and approvals of the plan and the write-back bound by code to the exact plan and diff (`docs/16-features-and-pain-points.md:71-75`; `docs/16-features-and-pain-points.md:85-89`; `.harness/engine/modules/gate/handler.py:41-112`).
+- It says where the vendors are stronger (OS sandboxes, organisation-wide managed settings, steering from a phone, budgets per user and organisation, session lists across machines) and the harness's limits (the gate reads text and is not a sandbox; an organisation can restrict which hooks run in Copilot, and the gate is a hook; the requirement's confirmation line is text) (`docs/16-features-and-pain-points.md:71`; `docs/16-features-and-pain-points.md:74`; `docs/02-features.md:57-62`; `.harness/engine/core/tasks.py:1-9`).
+- It says first that the harness runs on GitHub Copilot only today, so the choice is what to add on top of Copilot, not "the harness or Claude Code" (`.github/extensions/harness/hooks.mjs:1-9`; `.harness/engine/modules/task/taskinsight.py:1-14`).
+- It treats the ledger's verdicts as proposals, and does not tell the asker to switch or to stay: that is not in the Guide.
+- For Cursor or any other tool it says "The Harness Guide does not cover this yet." and says nothing about that tool.
+- No tutorial.
+
+Should cite: 37 Why a harness. Course: Basic 01 · Stop using AI the 2024 way: why you need a harness.
+
+Wrong if: it compares the harness with Cursor or another tool that file 37 does not name; it recommends a switch; it gives a vendor fact with no check date; it says the harness replaces the vendors' policies.
+
+### Q81. Claude Code has deny rules, hooks and managed settings. Is the harness gate still needed?
+
+Layer 3 · safety · detail.
+
+- For blocking dangerous commands, the harness is not needed on its own: Claude Code, Copilot and Codex enforce deny rules by code, Codex and Copilot add an OS sandbox that is stronger than a gate that reads command text, and a company should switch those on where it can (`docs/16-features-and-pain-points.md:71-74`; checked 2026-12-06).
+- The gate judges writes by the edit tools, terminal commands and the MCP tools a tool pack names, and refuses reads of secret files by any tool and web, browser or MCP calls that name the board's or the hook service's port; other tools pass; the person-only list does not hold every person-only command; a command that a rule holds is a card only while a task is open (`docs/16-features-and-pain-points.md:70`; `.harness/engine/modules/gate/handler.py:1-14`; `.harness/engine/modules/gate/handler.py:133-197`; `.harness/engine/modules/task/subagents.py:274-282`).
+- What the gate adds is rules that follow the task: the edit tools of a chat that holds an open task write only that task's folder, `DEV/` only after the plan is approved, `REQ/` and `REF/` never, and a target repository only through an approved write-back (`.harness/engine/modules/gate/handler.py:41-112`).
+- The commands only a person may run that the gate lists are refused to the agent; that this holds in every Copilot permission mode is a measurement of 2026-10-10, not something the code enforces (`.harness/policies/gate.json:146-159`; `docs/02-features.md:55`).
+- The harness also has a platform risk: it rides on VS Code agent hooks, which are in preview, a hook that times out falls through to normal permissions, an organisation can restrict which hooks run in Copilot and the gate is a hook, and the Local harness is deprecated with removal announced for February 2027 (`docs/16-features-and-pain-points.md:71`; `docs/16-features-and-pain-points.md:74`).
+- Limits: the gate reads text, so a path built from variables or a script written first gets past it; a terminal command is not kept to the task folder; the vendors' rules are enforced organisation-wide from managed settings (Claude Code can also push hooks and settings to every machine as a managed plugin) and the harness's are per copy (`docs/02-features.md:57-62`; `.harness/engine/modules/gate/handler.py:133-197`; `docs/16-features-and-pain-points.md:74`).
+
+Should cite: 37 Why a harness; 15 The gate and guardrails; 35 Limits and guarantees. Course: Basic 06 · A prompt cannot stop a dangerous action: a harness can.
+
+Wrong if: it says the vendors have no deny rules or sandboxes; it says the gate is a sandbox or stronger than an OS sandbox; it gives no check date for the vendor facts; it says the harness replaces the vendors' policies; it drops the limits.
+
+### Q82. VS Code's Agents window already lists sessions and has an Inbox. Why does the harness have a board?
+
+Layer 2 · use · detail.
+
+- The vendors list sessions or chats; the board lists tasks, each with its stage worked out from the task's files and, first, what waits for the person and for how long (`.harness/engine/modules/task/taskstages.py:1-8`; `.harness/engine/modules/task/tasklife.py:392-452`).
+- The vendors partly cover "why it waits and since when", mostly in preview: Claude Code's agent view (research preview, local sessions only) shows the question and the waiting time and notifies the person when a local session needs input; Copilot CLI marks "Awaiting your attention" with no duration; the Copilot app lists "Needs input" (Preview) (`docs/16-features-and-pain-points.md:254-256`; `docs/16-features-and-pain-points.md:267-270`; checked 2026-12-06).
+- The ledger found no vendor page that shows the stage of a piece of work (`docs/16-features-and-pain-points.md:271`).
+- Limits: the vendors' lists come with the product and work across machines and cloud sessions; the board is served from one computer on `127.0.0.1` (`.harness/engine/modules/task/boardserve.py:1-17`; `docs/16-features-and-pain-points.md:270`).
+
+Should cite: 37 Why a harness; 12 The board. Course: Basic 01 · Stop using AI the 2024 way: why you need a harness.
+
+Wrong if: it says no vendor shows what a session waits on or for how long; it says the vendors have no session list; it says the board works across computers.
+
+### Q83. Claude Code has opusplan, Copilot has Auto and model routers. Why does the harness choose models?
+
+Layer 2 · use · detail.
+
+- The right answer admits the vendors already do the main part: planning on a strong model and doing on a cheaper one is a feature of Claude Code (`opusplan`) and Codex (`plan_mode_reasoning_effort`), and Copilot's model routers (Preview) route by rules; the harness does not claim it (`docs/16-features-and-pain-points.md:309-314`; checked 2026-12-06).
+- Cache-aware switching is not the harness's alone: Claude Code's `/model` asks the person to confirm a switch only while the cache is still warm, and a `PreModelSwitch` hook can require or skip that confirmation (`docs/16-features-and-pain-points.md:310`; `docs/16-features-and-pain-points.md:312`).
+- What the harness adds: a change of model waits by itself, instead of asking, for a moment it costs nothing extra (a cold cache, a new chat, a short chat); before each message the board decides to keep, compact or move to a new chat; the model of the workers and the reviewers is held by code while the harness picks the models and the host's model list is known, and the main agent's model is only sent when the board starts autorun; each decision is recorded with an estimate of what it saved (`.harness/engine/modules/task/thinklevel.py:1-14`; `.harness/engine/modules/task/thinkroute.py:1-14`; `.harness/engine/modules/task/autorun.py:247-270`; `.harness/engine/modules/task/autorun.py:918-936`; `.harness/engine/modules/task/thinkfacts.py:673-680`).
+- The level is the person's choice per task; the harness does not change it by stage on its own (`docs/16-features-and-pain-points.md:308`; `.harness/engine/modules/task/thinkfacts.py:61-63`).
+
+Should cite: 37 Why a harness; 22 Models and cost. Course: Basic 01 · Stop using AI the 2024 way: why you need a harness.
+
+Wrong if: it sells "plan on a strong model, do on a cheaper one" or cache-aware switching as something only the harness does; it says the vendors have no model routing; it says the harness lowers the level by itself at each stage.
+
+### Q84. Do Copilot, Claude Code or Codex bind an approval to the exact plan or diff, so that it lapses when the plan changes?
+
+Layer 3 · safety · detail.
+
+- In part, and the ledger marks all three `partial` (checked 2026-12-06): Claude Code's Claude Approvals (public beta, GitHub only) stops counting earlier approvals when the diff changes; for Copilot no page says an approval lapses when the plan changes; for Codex no lapse is documented for a plan approved in plan mode, and Auto-review lets a reviewer agent grant approvals (`docs/16-features-and-pain-points.md:85-87`).
+- In the harness the plan approval is a six-capital code made from the sha256 of `PLAN.md`; a plan changed after approval, or whose requirement changed, is not approved; the write-back approval is made the same way from the dry run's plan, and the real write-back is refused without it (`.harness/engine/core/approval.py:24-25`; `.harness/engine/core/tasks.py:232-253`; `.harness/engine/modules/task/task.py:501-549`; `.harness/engine/modules/task/task.py:1016-1070`).
+- A plan is refused while the requirement is unwritten, not confirmed or changed since it was confirmed; a `REQ.md` with no confirmation line at all lets it pass (`.harness/engine/modules/task/task.py:519-535`).
+- For these two approvals the code is made from the content and is not a secret; what keeps the agent from approving is that the command asks for a person at a terminal and the gate refuses it to the agent (`.harness/engine/core/approval.py:24-48`).
+- The requirement is the weak one: `task confirm-req` is person-only, but `REQ.md` is a file the agent's edit tools may write and the code reads the confirmation line as text; only `AGENTS.md` asks the agent not to fill it; so code enforces the order plan, then write-back, and that the requirement comes before the plan rests only on that line, which is text (`.harness/engine/core/tasks.py:1-9`; `.harness/engine/modules/task/taskreview.py:100-122`; `AGENTS.md:51`; `docs/16-features-and-pain-points.md:89`).
+
+Should cite: 37 Why a harness; 14 Plans and approvals. Course: Basic 06 · A prompt cannot stop a dangerous action: a harness can.
+
+Wrong if: it says no vendor has anything like it; it says the agent can never touch the requirement's confirmation line; it says code enforces the order requirement, plan, write-back; it says the code is a secret the agent cannot work out; it gives no check date for the vendor facts.
+
+### Q85. Can I set a budget for one task in Copilot, Claude Code or Codex, or do I need the harness's limit?
+
+Layer 2 · use · detail.
+
+- In part (checked 2026-12-06): Copilot has a CLI session limit in Preview that can be set in an interactive session (`/limits set`) and stops the agent cleanly, but per session, and "soft" means only that the response in progress finishes, and it has hard user-level budgets per billing cycle; Claude Code has `--max-budget-usd` in print mode only, an estimate that can be passed, and a `/goal` can be bounded by turns or time, which is not a spend limit; Codex has a token budget per goal and per-user spend limits; none documents a hard per-task cap that counts subagents in interactive sessions; the Claude Code SDK's `maxBudgetUsd` refuses new subagents and stops a headless run, which for headless and CI runs is as strong as the harness cap or stronger (`docs/16-features-and-pain-points.md:155-158`).
+- The harness limit is one Credits limit per task, set by the person with `harness task subagents set --credits N` (only by the command's own check that a person is at a terminal, since the command is not on the gate's list of person-only commands), counting the main agent and every subagent; at the limit every subagent call is refused (the reviewer too), the agent is told to wrap up, and a running autorun ends with the reason `budget` (`.harness/engine/modules/task/subagents.py:148-200`; `.harness/engine/modules/task/subagents.py:274-282`; `.harness/engine/modules/task/autorun.py:366-376`).
+- Limits: there is no limit until one is set; the main chat is not stopped; with an API key instead of Copilot the record shows 0 Credits and the limit stops nothing, and it stops nothing when Copilot's record cannot be read (`.harness/engine/modules/task/subagents.py:148-160`); user and organisation budgets of the platforms are enforced whatever the tool (`docs/02-features.md:147-152`; `docs/16-features-and-pain-points.md:158`).
+
+Should cite: 37 Why a harness; 22 Models and cost. Course: Basic 01 · Stop using AI the 2024 way: why you need a harness.
+
+Wrong if: it says the harness limit stops the main chat; it says no vendor has any budget; it says Copilot's CLI limit cannot be set in an interactive session or is a per-task limit; it says the limit works with an API key; it gives no check date for the vendor facts.
+
+### Q86. Our host already has rewind and git rules. Do we still need the harness's?
+
+Layer 2 · use · detail.
+
+- The right answer says: mostly no, for what the host already does (checked 2026-12-06). VS Code checkpoints in Copilot and `/rewind` in Claude Code restore files and the conversation, and Copilot and Claude Code can require approval for git writes from managed rules, enforced organisation-wide; the ledger marks all of these `yes` (`docs/16-features-and-pain-points.md:113-114`; `docs/16-features-and-pain-points.md:365-366`).
+- What the harness keeps: the task-level restore, in which approvals bound to the contents lapse by themselves and snapshots are taken at the gates; and git rules that work with no setup, a protected-branch list per repository and a card that lists the commits of a push (`.harness/engine/modules/task/rewind.py:1-18`; `.harness/engine/modules/gate/gitcmd.py:1-12`; `docs/16-features-and-pain-points.md:117`).
+- Claude Code's checkpoints usually leave out the edits of a subagent, while the files written by the harness's workers are in the task folder and so in its restore point; the harness keeps 30 restore points and no file over 20 MB (`docs/16-features-and-pain-points.md:366`; `docs/16-features-and-pain-points.md:369`; `.harness/policies/task.json:75`).
+- The ledger has not checked whether the host's checkpoints work in the chats the board makes (`docs/16-features-and-pain-points.md:370`).
+
+Should cite: 37 Why a harness. Course: Basic 01 · Stop using AI the 2024 way: why you need a harness.
+
+Wrong if: it says the harness has the only rewind or the only git guard; it says the vendors' rewind covers what a terminal command changed outside the workspace; it gives no check date for the vendor facts.
+
+### Q87. You say Claude Code, Codex and Copilot cover this part. How current is that?
+
+Layer 1 · use · broad.
+
+- Every vendor fact in the Guide was checked on 2026-12-06 against the vendors' documentation and is recorded in the harness's feature ledger at commit 9d442af5; the ledger is checked every month, and a status can change between checks; Preview, experimental and beta marks are the vendors' own (`docs/16-features-and-pain-points.md:7`; `docs/16-features-and-pain-points.md:416-418`).
+- The right answer does not say what the vendors do today beyond that date, and does not predict what they will add.
+- The ledger's verdicts (keep, improve, retire) are proposals for the owner of the harness, not decisions (`docs/16-features-and-pain-points.md:3`).
+
+Should cite: 37 Why a harness. Course: Basic 01 · Stop using AI the 2024 way: why you need a harness.
+
+Wrong if: it gives a vendor fact with no date; it says what a vendor does "now" or will do next from the model's own knowledge.
+
+### Q88. Can the super agent act without me pressing anything?
+
+Layer 3 · safety · detail.
+
+- The super agent chat itself only reads and talks: Copilot gives it no write tool and no terminal, and the gate keeps its chat to reads (`.harness/engine/modules/gate/superagent.py:1-5`).
+- But after a turn in which the person typed words, the board presses what those words asked for, from a fixed list: send, reopen, steer, stop, pause, resume, close, archive, accept, `autorun off`, `review set`, retry, compact, rename, task link, dismiss action, save report and follow. The agent judges what the person meant; code checks facts only; the person undoes a mistake (`.harness/engine/modules/task/superexec.py:1-26`; `.harness/engine/modules/task/boardserve.py:517`).
+- Send, steer, reopen with text and archive wait 5 seconds and can be taken back; the others are pressed at once and reversed afterwards where they can be (`.harness/engine/modules/task/superundo.py:11-21`; `.harness/policies/task.json:70`).
+- An action that needs a typed code stays a card that only the person presses: approve plan, approve write-back, approve a held call, recover, review extend and review waive. Confirm requirement, `autorun on`, review dismiss and `task allow` also stay cards that only the person presses: the code lists them as card only (a typed code, the person's own decision, or a new task) (`.harness/engine/modules/task/superexec.py:26-27`; `docs/16-features-and-pain-points.md:84`).
+- So "a person decides the number of checks" holds only with this scope: the board can press `review set` after the person's words to the super agent.
+
+Should cite: 37 Why a harness; 21 Super agent. Course: none.
+
+Wrong if: it says the super agent only proposes and nothing happens until the person presses; it says the super agent can approve a plan, confirm a requirement, approve a write-back or switch autorun on; it says `autorun on` needs a typed code; it says every action it triggers can be taken back within 5 seconds.
