@@ -10,6 +10,7 @@ __pycache__/
 
 # The Guide PDFs: downloaded from the Guide repository's Release by tools/get-guide.ps1, not kept in git.
 AI Exploration/2 Ask the Harness Guide/Knowledge/pdf/
+AI Exploration/2 Ask the Harness Guide/Knowledge/pdf.*/
 
 # Company only: made and edited on the company computer, never committed; tools/publish.ps1 copies them to SharePoint.
 AI Exploration/0 MUST READ.pdf

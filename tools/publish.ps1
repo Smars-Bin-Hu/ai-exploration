@@ -43,7 +43,7 @@ $Repo   = Split-Path -Parent $PSScriptRoot
 $Source = Join-Path $Repo 'AI Exploration'
 $Config = Join-Path $env:USERPROFILE '.ai-exploration-publish.json'
 $SkipFiles = @('.gitkeep', '~$*', '.DS_Store', 'Thumbs.db', 'desktop.ini')
-$SkipDirs  = @('.git')
+$SkipDirs  = @('.git', 'pdf.new', 'pdf.old')   # the last two: work folders of get-guide.ps1
 
 $FromGit  = @('2 Ask the Harness Guide', '3 Courses')
 $FromHere = @(
