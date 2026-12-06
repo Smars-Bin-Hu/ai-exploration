@@ -1,0 +1,11 @@
+# The courses a Guide page links at its end, in the PDFs of AI Exploration only (the public Guide has none).
+# One line per link:  <page> | <course title> | AI Exploration > 3 Courses > <folder> > <file>  (a video or a PDF)
+# build.py checks that the page exists in the Guide and that the file exists here.
+# Link the one or two courses that teach the idea behind the page, not every one that mentions it.
+41-ideas | Basic 01 · Stop using AI the 2024 way: why you need a harness | AI Exploration > 3 Courses > Basic > 01 - Stop Using AI like 2024 way, what's the Harness Engineering.mp4
+# Waiting for Basic 06 (its PDF was removed and its video is not made yet); the 1.9.8 source linked it from these pages:
+# 00-at-a-glance | Basic 06 · A prompt cannot stop a dangerous action: a harness can | AI Exploration > 3 Courses > Basic > <file>
+# 15-gate | Basic 06 · A prompt cannot stop a dangerous action: a harness can | AI Exploration > 3 Courses > Basic > <file>
+# 33-test-map | Basic 06 · A prompt cannot stop a dangerous action: a harness can | AI Exploration > 3 Courses > Basic > <file>
+# 35-known-limits | Basic 06 · A prompt cannot stop a dangerous action: a harness can | AI Exploration > 3 Courses > Basic > <file>
+# 41-ideas | Basic 06 · A prompt cannot stop a dangerous action: a harness can | AI Exploration > 3 Courses > Basic > <file>
