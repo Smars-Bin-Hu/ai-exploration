@@ -23,3 +23,5 @@ AI Exploration/3 Install the harness/*
 
 # Videos are committed (each under GitHub's 100 MB limit). Raw recordings stay out.
 AI Exploration/1 Courses/**/*.mov
+# A global ignore (~/.gitignore_global) may hide *.mp4: the course videos are committed all the same.
+!AI Exploration/1 Courses/**/*.mp4
