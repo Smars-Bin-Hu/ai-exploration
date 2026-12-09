@@ -1,6 +1,6 @@
 # AI Exploration
 
-The finished products behind the company SharePoint folder "AI Exploration". Only finished things are kept here, plus the PowerPoint masters that are finished on the company computer: no build scripts. The videos, the course list, the install template and the masters are made in the private repository `copilot-harness-engineering`; the Guide's pages are written in the public [copilot-agentic-harness-guide](https://github.com/Smars-Bin-Hu/copilot-agentic-harness-guide), which publishes their PDFs.
+The finished products behind the company SharePoint folder "AI Exploration". Only finished things are kept here, plus the PowerPoint masters that are finished on the company computer: no build scripts. The videos, the install template and the masters are made in the private repository `copilot-harness-engineering`; the Guide's pages are written in the public [copilot-agentic-harness-guide](https://github.com/Smars-Bin-Hu/copilot-agentic-harness-guide), which publishes their PDFs.
 
 ## What is here
 
@@ -8,7 +8,7 @@ Three parts are public and kept here: the courses, the Guide's PDFs and the inst
 
 | Path | What it is | Where it comes from |
 |---|---|---|
-| `AI Exploration/1 Courses/` | videos, one topic each, in `Basic/`, `Advanced/`, `Lessons/`, `Mindset/`, named `<nn> - <title>.mp4`, each under GitHub's 100 MB limit; `Course list.pdf` shows what is out and what is next | made in the private repository, committed here |
+| `AI Exploration/1 Courses/` | videos, one topic each, in `Basic/`, `Advanced/`, `Lessons/`, `Mindset/`, named `<nn> - <title>.mp4`, each under GitHub's 100 MB limit. No course list: a series fills in as videos come out | made in the private repository, committed here |
 | `AI Exploration/2 Ask the Harness Guide/Knowledge/pdf/` | the knowledge of the M365 Copilot agent that explains the harness: one PDF per page. Not in git. Keep the folder name: the agent on SharePoint reads this path | downloaded by `tools/get-guide.ps1` from the Releases of the public [Harness Guide](https://github.com/Smars-Bin-Hu/copilot-agentic-harness-guide) |
 | `AI Exploration/3 Install the harness/` | `Install the harness.pptx`: the public install guide, a template with grey "[Company: …]" parts. Everything else in this folder is **company computer only** and git-ignored: the filled-in company copy and its PDF, the install package (zip), `programs/` | the template is made in the private repository, committed here |
 | `AI Exploration/0 MUST READ.pdf` | the one-page map of the folder. **Company computer only** | exported from `masters/0 MUST READ.pptx` |
