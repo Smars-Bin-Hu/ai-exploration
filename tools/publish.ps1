@@ -5,10 +5,11 @@
 .DESCRIPTION
   Five items, two kinds:
     Mirrored (the destination ends up identical, files only it has are deleted):
-      2 Ask the Harness Guide (its PDFs come from .\tools\get-guide.ps1, not from git), 3 Courses
+      1 Courses, 2 Ask the Harness Guide (its PDFs come from .\tools\get-guide.ps1, not from git)
     Made on this computer, copied only (nothing is deleted at the destination, and a file that is newer
     at the destination is left alone):
-      0 MUST READ.pdf, 1 Showcase, 4 Install the harness
+      0 MUST READ.pdf, 3 Install the harness (the template from git, plus the company copy and package
+      made here), 4 Showcase
   Nothing else in the destination is touched.
 
   It only previews unless you pass -Apply. The destination path is not in the repository: the first run
@@ -19,7 +20,7 @@
 .PARAMETER Pull
   Run "git pull --ff-only" first. Stops if tracked files in the clone were changed.
 .PARAMETER Mirror
-  Also delete, in the three made-here items, files that are no longer here.
+  Also delete, in the two made-here folders (3 Install the harness, 4 Showcase), files that are no longer here.
 .PARAMETER Yes
   Do not ask "copy to <folder>?". The question about deleting files is always asked.
 .PARAMETER Destination
@@ -45,11 +46,11 @@ $Config = Join-Path $env:USERPROFILE '.ai-exploration-publish.json'
 $SkipFiles = @('.gitkeep', '~$*', '.DS_Store', 'Thumbs.db', 'desktop.ini')
 $SkipDirs  = @('.git', 'pdf.new', 'pdf.old')   # the last two: work folders of get-guide.ps1
 
-$FromGit  = @('2 Ask the Harness Guide', '3 Courses')
+$FromGit  = @('1 Courses', '2 Ask the Harness Guide')
 $FromHere = @(
     @{ Name = '0 MUST READ.pdf';       IsFile = $true  },
-    @{ Name = '1 Showcase';            IsFile = $false },
-    @{ Name = '4 Install the harness'; IsFile = $false }
+    @{ Name = '3 Install the harness'; IsFile = $false },
+    @{ Name = '4 Showcase';            IsFile = $false }
 )
 
 function Get-FullPath([string]$Path) {
@@ -120,6 +121,10 @@ if ($Pull) {
     git -C $Repo pull --ff-only
     if ($LASTEXITCODE -ne 0) { throw 'git pull failed.' }
 }
+
+# Folders of the old layout (before 2026-12): move them by hand, as the README says, or they would not be published.
+$old = @('1 Showcase', '3 Courses', '4 Install the harness') | Where-Object { Test-Path -LiteralPath (Join-Path $Source $_) }
+if ($old) { throw "Old folder names in ${Source}: $($old -join ', '). Move them to the new layout first (README, 'Once, the first pull after the folders were renumbered')." }
 
 # The Guide PDFs are not in git: an empty pdf folder here would empty it on SharePoint too.
 $guidePdf = Join-Path $Source '2 Ask the Harness Guide\Knowledge\pdf'

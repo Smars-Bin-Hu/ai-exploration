@@ -12,10 +12,14 @@ __pycache__/
 AI Exploration/2 Ask the Harness Guide/Knowledge/pdf/
 AI Exploration/2 Ask the Harness Guide/Knowledge/pdf.*/
 
-# Company only: made and edited on the company computer, never committed; tools/publish.ps1 copies them to SharePoint.
+# Company only: made and kept on the company computer, never committed; tools/publish.ps1 copies them to SharePoint.
 AI Exploration/0 MUST READ.pdf
-AI Exploration/1 Showcase/
-AI Exploration/4 Install the harness/
+AI Exploration/4 Showcase/
 AI Exploration/_Archive/
-AI Exploration/3 Courses/**/*.mp4
-AI Exploration/3 Courses/**/*.mov
+# In the install folder only the public template Install the harness.pptx is committed. The company copy with its
+# screenshots, its PDF export, the install package and the programs stay on the company computer.
+AI Exploration/3 Install the harness/*
+!AI Exploration/3 Install the harness/Install the harness.pptx
+
+# Videos are committed (each under GitHub's 100 MB limit). Raw recordings stay out.
+AI Exploration/1 Courses/**/*.mov
